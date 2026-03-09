@@ -1,0 +1,45 @@
+Примітка: оскільки при виборі даних з таблички за замовчуванням мало `` знаки, 
+що огортали назви стовпчиків та таблиць, я використовувала їх на початку, 
+тож перші скріншоти мають такий вигляд, але потім я спробувала без них і 
+все працювало, тому наступні завдання після 2го вже немають ``.
+
+--------------------------
+Task 1.
+--------------------------
+
+SELECT * FROM `mydb`.`products`;
+
+SELECT `name`, `phone`
+FROM `mydb`.`shippers`;
+
+--------------------------
+Task 2.
+--------------------------
+
+SELECT AVG(`price`) AS average_price, MIN(`price`) AS min_price, MAX(`price`) AS max_price
+FROM `mydb`.`products`;
+
+--------------------------
+Task 3.
+--------------------------
+
+SELECT DISTINCT category_id, price
+FROM mydb.products
+ORDER BY price DESC
+LIMIT 10;
+
+--------------------------
+Task 4.
+--------------------------
+
+SELECT COUNT(name) AS products_count
+FROM mydb.products
+WHERE price > 20 AND price < 100;
+
+--------------------------
+Task 5.
+--------------------------
+
+SELECT supplier_id, COUNT(id) AS products_count, AVG(price) AS average_price
+FROM mydb.products
+GROUP BY supplier_id;
